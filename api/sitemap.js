@@ -6,7 +6,7 @@ const slug = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"
 module.exports = async function(req,res) {
   if(req.method!=="GET") return res.status(405).setHeader("Allow","GET").end("Method not allowed");
   try {
-    const urls=[`<url><loc>${SITE}/</loc></url>`];
+    const urls=[`<url><loc>${SITE}/</loc></url>`,`<url><loc>${SITE}/african-movies.html</loc></url>`,`<url><loc>${SITE}/gambian-films.html</loc></url>`];
     for(let offset=0;offset<10000;offset+=1000) {
       const q=new URLSearchParams({select:"id,title,published_at",moderation_status:"eq.approved",visibility:"eq.public",order:"published_at.desc"});
       const response=await fetch(SUPABASE_URL+"/rest/v1/gamhome_videos?"+q.toString(),{headers:{apikey:SUPABASE_ANON_KEY,Authorization:"Bearer "+SUPABASE_ANON_KEY,Range:`${offset}-${offset+999}`}});
