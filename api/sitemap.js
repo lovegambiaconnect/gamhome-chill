@@ -1,7 +1,7 @@
 const SUPABASE_URL = "https://cxqijbdtcaqyttbfzqds.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Jy2atLUV9TeImEK42OjjcQ_Jg4QSN0D";
 const SITE = "https://gamhome-chill.vercel.app";
-const STATIC_PATHS = ["/", "/african-movies.html", "/gambian-films.html", "/action-movies.html", "/drama-movies.html", "/comedy-movies.html", "/documentary-films.html", "/romance-movies.html", "/short-films.html"];
+const STATIC_PATHS = ["/", "/blog.html", "/african-movies.html", "/gambian-films.html", "/action-movies.html", "/drama-movies.html", "/comedy-movies.html", "/documentary-films.html", "/romance-movies.html", "/short-films.html"];
 const xml = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
 const slug = s => String(s || "").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,80)||"movie";
 module.exports = async function(req,res) {
